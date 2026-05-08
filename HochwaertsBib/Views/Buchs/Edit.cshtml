@@ -1,0 +1,60 @@
+﻿@model HochwaertsBib.Models.Buch
+
+@{
+    ViewData["Title"] = "Edit";
+}
+
+<h1>Buch bearbeiten</h1>
+
+<h4>Buch</h4>
+<hr />
+<div class="row">
+    <div class="col-md-4">
+        <form asp-action="Edit">
+            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+            <input type="hidden" asp-for="ID" />
+            <div class="form-group">
+                <label asp-for="Titel" class="control-label"></label>
+                <input asp-for="Titel" class="form-control" />
+                <span asp-validation-for="Titel" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="Author" class="control-label"></label>
+                <input asp-for="Author" class="form-control" />
+                <span asp-validation-for="Author" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="Klappentext" class="control-label"></label>
+                <input asp-for="Klappentext" class="form-control" />
+                <span asp-validation-for="Klappentext" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="Inhalt" class="control-label"></label>
+                <input asp-for="Inhalt" class="form-control" />
+                <span asp-validation-for="Inhalt" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="ISBN" class="control-label"></label>
+                <input asp-for="ISBN" class="form-control" />
+                <span asp-validation-for="ISBN" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="Erscheinungsjahr" class="control-label"></label>
+                <input asp-for="Erscheinungsjahr" class="form-control" />
+                <span asp-validation-for="Erscheinungsjahr" class="text-danger"></span>
+            </div>
+            <div class="form-group w-100">
+                <button type="submit" value="Save" class="btn btn-primary mt-2 w-100" />Speichern</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+@{
+    ViewData["BackAction"] = "Index";
+}
+
+
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+}

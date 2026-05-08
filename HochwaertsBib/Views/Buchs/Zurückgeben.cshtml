@@ -1,0 +1,72 @@
+﻿@model IEnumerable<HochwaertsBib.Models.VerleihObjekt>
+
+@{
+    ViewData["Title"] = "Zurückgeben";
+}
+
+<h1>Rückgabe</h1>
+
+<table class="table">
+    <thead>
+        <tr>
+            <th>
+                @Html.DisplayNameFor(model => model.Buch.Titel)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Zustand)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Beschädigungsgrad)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Ausleihdatum)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Mahung1)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Mahung2)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Mahung3)
+            </th>
+            <th>Bearbeiten</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td>
+                    @Html.DisplayFor(modelItem => item.Buch.Titel)
+                </td>
+                <td>
+                    @Html.DisplayFor(modelItem => item.Zustand)
+                </td>
+                <td>
+                    @Html.DisplayFor(modelItem => item.Beschädigungsgrad)
+                </td>
+                <td>
+                    @Html.DisplayFor(modelItem => item.Ausleihdatum)
+                </td>
+                <td>
+                    @Html.DisplayFor(modelItem => item.Mahung1)
+                </td>
+                <td>
+                    @Html.DisplayFor(modelItem => item.Mahung2)
+                </td>
+                <td class="check-box">
+                    @Html.DisplayFor(modelItem => item.Mahung3)
+                </td>
+                <td>
+                    @if (Convert.ToDateTime(item.Ausleihdatum).AddDays(455) < DateTime.Now && item.Zustand == Zustand.Verschollen)
+                    {
+                        <a asp-action="Abschreiben" asp-route-id="@item.ID" class="btn btn-light">Abschreiben</a>
+                    }
+                    <a asp-action="Abmahnen" asp-route-id="@item.ID" class="btn btn-light">Abmahnen</a>
+                    <a asp-action="Zurückgeben" asp-route-id="@item.ID" class="btn btn-light">Zurückgeben</a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

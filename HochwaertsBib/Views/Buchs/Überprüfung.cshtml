@@ -1,0 +1,43 @@
+﻿@model IEnumerable<HochwaertsBib.Models.VerleihObjekt>
+
+@{
+    ViewData["Title"] = "Überprüfung";
+}
+
+<h1>Überprüfung</h1>
+
+<table class="table">
+    <thead>
+        <tr>
+            <th>
+                @Html.DisplayNameFor(model => model.Buch.Titel)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Buch.Author)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Beschädigungsgrad)
+            </th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td>
+                    @Html.DisplayFor(modelItem => item.Buch.Titel)
+                </td>
+                <td>
+                    @Html.DisplayFor(modelItem => item.Buch.Author)
+                </td>
+                <td>
+                    @Html.DisplayFor(modelItem => item.Beschädigungsgrad)
+                </td>
+                <td>
+                    <a asp-action="ÜberprüfungEdit" asp-route-id="@item.ID">Überprüfung</a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

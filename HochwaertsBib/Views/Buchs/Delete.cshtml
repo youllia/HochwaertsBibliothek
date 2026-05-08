@@ -1,0 +1,80 @@
+﻿@model HochwaertsBib.Models.Buch
+
+@{
+    ViewData["Title"] = "Delete";
+}
+
+<h1>Löschen</h1>
+
+<h3>Bist du dir siecher, dass das Buch gelöscht werden soll?</h3>
+<div class="card">
+    <h4>Buch</h4>
+    @* <hr /> *@
+    <dl class="row">
+        <dt class = "col-sm-4">
+            @Html.DisplayNameFor(model => model.Titel)
+        </dt>
+        <dd class = "col-sm-8">
+            @Html.DisplayFor(model => model.Titel)
+        </dd>
+        <dt class = "col-sm-4">
+            @Html.DisplayNameFor(model => model.Author)
+        </dt>
+        <dd class = "col-sm-8">
+            @Html.DisplayFor(model => model.Author)
+        </dd>
+        <dt class = "col-sm-4">
+            @Html.DisplayNameFor(model => model.Klappentext)
+        </dt>
+        <dd class = "col-sm-8">
+            @Html.DisplayFor(model => model.Klappentext)
+        </dd>
+        <dt class = "col-sm-4">
+            @Html.DisplayNameFor(model => model.Inhalt)
+        </dt>
+        <dd class = "col-sm-8">
+            @Html.DisplayFor(model => model.Inhalt)
+        </dd>
+        <dt class = "col-sm-4">
+            @Html.DisplayNameFor(model => model.ISBN)
+        </dt>
+        <dd class = "col-sm-8">
+            @Html.DisplayFor(model => model.ISBN)
+        </dd>
+        <dt class = "col-sm-4">
+            @Html.DisplayNameFor(model => model.Erscheinungsjahr)
+        </dt>
+        <dd class = "col-sm-8">
+            @Html.DisplayFor(model => model.Erscheinungsjahr)
+        </dd>
+        <dt class="col-sm-4">
+            
+            @if (ViewBag.CanDelete)
+    {
+        <form asp-action="Delete">
+            <input type="hidden" asp-for="ID" />
+            <button type="submit" value="Delete" class="btn btn-danger w-100 mt-5" >Löschen</button>
+         
+        </form>
+    }
+    else
+    {
+        <div>Es existieren noch VerleihObjekte </div>
+    }
+
+        </dt>
+        <dd class="col-sm-8">
+            
+        </dd>
+    </dl>
+    
+
+    
+</div>
+<div>
+
+    @{
+        ViewData["BackAction"] = "Index";
+    }
+
+</div>

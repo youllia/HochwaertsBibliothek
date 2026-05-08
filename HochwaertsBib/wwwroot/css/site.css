@@ -1,0 +1,282 @@
+﻿html {
+    font-size: 14px;
+}
+
+@media (min-width: 768px) {
+  html {
+    font-size: 16px;
+  }
+}
+
+.btn:focus, .btn:active:focus, .btn-link.nav-link:focus, .form-control:focus, .form-check-input:focus {
+  box-shadow: 0 0 0 0.1rem white, 0 0 0 0.25rem #258cfb;
+}
+
+
+/* ===== GLOBAL BACKGROUND ===== */
+
+:root {
+    --bs-body-bg: #0b0d16;
+    --bs-body-color: #e8dcc0;
+    --bs-primary: #c8a95b;
+    --bs-primary-rgb: 200,169,91;
+    --bs-secondary: #2a2d3a;
+    --bs-border-color: #c8a95b;
+    
+}
+
+    @import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;600&family=Libre+Baskerville&display=swap');
+body {
+    /*    font-family: "Garamond", "Georgia", serif;*/
+    font-family: "Libre Baskerville", Georgia, serif;
+    background: url("../assets/images/bg1.webp") center/cover no-repeat fixed;
+    background-color: #0b0d16;
+    color: #e8dcc0;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    padding-bottom: 90px;
+}
+    body::before {
+        content: "";
+        position: fixed;
+        inset: 0;
+        background: rgba(10,10,20,0.65);
+        z-index: -1;
+        padding-bottom: 90px;
+    }
+
+main {
+/*    flex: 1 0 auto;*/
+    padding-bottom: 90px;
+}
+
+
+/* FOOTER */
+
+footer {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    background: rgba(12,12,20,0.9);
+    border-top: 1px solid rgba(214,199,161,0.25);
+    z-index: 1000;
+    height: 5%;
+    padding-top:10px;
+}
+
+
+/* ===== BOOTSTRAP SCAFFOLDING ===== */
+
+.container {
+    backdrop-filter: blur(3px);
+}
+
+.navbar {
+    background: rgba(226,211,181,0.95);
+    border-bottom: 1px solid rgba(80,60,30,0.2);
+    font-size: 17px;
+}
+
+.navbar-brand {
+    font-weight: 600;
+    color: #3d2f1c;
+}
+
+.navbar-nav .nav-link {
+    color: #3d2f1c;
+    margin-left: 15px;
+    transition: all .25s ease;
+}
+
+    .navbar-nav .nav-link:hover {
+        color: #8a6b3f;
+        text-shadow: 0 0 4px rgba(200,170,90,0.5);
+    }
+
+
+/*  NavBG */
+.gold-bg {
+    background: linear-gradient(90deg, #cc8f00, #f1bd00, #d6b86c, #cc8f00);
+    background-size: 300% 300%;
+    animation: goldGlow 5s ease-in-out infinite;
+    box-shadow: 0 0 20px #FFD700, 0 0 40px #FFC700 inset;
+}
+
+@keyframes goldGlow {
+    0% {
+        background-position: 0% 50%;
+    }
+
+    50% {
+        background-position: 100% 50%;
+    }
+
+    100% {
+        background-position: 0% 50%;
+    }
+}
+.gold-bg .nav-link {
+    color: #fff;
+    font-weight: 500;
+    transition: color 0.3s, text-shadow 0.3s;
+}
+
+    .gold-bg .nav-link:hover {
+        color: #FFD700;
+        text-shadow: 0 0 5px #FFD700, 0 0 10px #FFC700;
+    }
+
+
+/* HEADINGS */
+h1, h2, h3, h4 {
+    color: #f5e6b3;
+    text-shadow: 0 0 10px rgba(255,220,150,0.3);
+    padding: 10px 0 10px 0;
+}
+h1, h2, h3, .navbar-brand {
+    font-family: "Cormorant Garamond", serif;
+    letter-spacing: 1px;
+}
+
+
+/* LINKS */
+a {
+    color: #d6c7a1;
+}
+
+    a:hover {
+        color: #f5e6b3;
+    }
+
+/* CARDS */
+.card {
+    background: rgba(18,18,30,0.85);
+    border: 1px solid rgba(214,199,161,0.25);
+    box-shadow: 0 0 20px rgba(0,0,0,0.5);
+    padding: 20px;
+}
+
+    .card:hover {
+        transform: translateY(-3px);
+        transition: 0.3s;
+    }
+
+.card-title {
+    color: #f5e6b3;
+}
+
+/* BUTTONS */
+.btn-primary {
+    background: linear-gradient(135deg,#d6b86c,#f5e6b3);
+    border: 1px solid #d6b86c;
+    color: #4d3200;
+    transition: all 0.3s ease;
+    padding: 8px 20px;
+}
+
+    .btn-primary:hover {
+        background: linear-gradient(135deg,#d6b86c,#f5e6b3);
+        color: #332100;
+        border-color: #d6b86c;
+        box-shadow: 0 0 8px #d6b86c, 0 0 15px rgba(214,184,108,0.6);
+    }
+
+.btn-secondary {
+    background: transparent;
+    border: 1px solid #d6b86c;
+    color: #d6b86c;
+    transition: all 0.3s ease;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.2);
+    padding: 8px 20px;
+}
+    .btn-secondary:hover {
+        background: linear-gradient(135deg,#d6b86c,#f5e6b3);
+        color: #332100;
+        border-color: #d6b86c;
+        box-shadow: 0 0 6px #d6b86c, 0 0 15px rgba(214,184,108,0.6);
+    }
+
+.btn-light {
+    background: rgba(214, 199, 161, 0.15);
+    color: #f5e6b3;
+    border: 0;
+    backdrop-filter: blur(8px); 
+    -webkit-backdrop-filter: blur(8px);
+    transition: all 0.3s ease;
+    font-family: "Cormorant Garamond", serif;
+    font-size: 1em;
+/*    letter-spacing: 1px;*/
+    padding: 2px 8px;
+    margin: 2px 0;
+/*    text-transform: uppercase;*/
+}
+
+    .btn-light:hover {
+        background: rgba(214, 199, 161, 0.3);
+        color: #fff;
+        border-color: #d6b86c;
+        box-shadow: 0 0 15px rgba(214, 184, 108, 0.2);
+        transform: translateY(-2px);
+    }
+
+    .btn-light:active {
+        transform: translateY(0);
+    }
+
+/* FORMS */
+
+input {
+    margin: 5px 0;
+}
+
+input.check-box,
+.form-check-input {
+    appearance: none; 
+    -webkit-appearance: none;
+    background-color: rgba(214, 199, 161, 0.15); 
+    border: 2px solid #d6b86c;
+    border-radius: 4px;
+    width: 1.2em;
+    height: 1.2em;
+    cursor: pointer;
+    position: relative;
+    transition: all 0.2s ease;
+    vertical-align: middle;
+}
+
+    input.check-box:hover {
+        background-color: rgba(214, 199, 161, 0.3);
+        box-shadow: 0 0 8px rgba(214, 184, 108, 0.4);
+    }
+
+    input.check-box:checked {
+        background-color: #d6b86c;
+        background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3e%3cpath fill='none' stroke='%234d3200' stroke-linecap='round' stroke-linejoin='round' stroke-width='3' d='m6 10 3 3 6-6'/%3e%3c/svg%3e");
+        background-size: 100% 100%;
+    }
+
+    input.check-box:focus {
+        outline: none;
+        box-shadow: 0 0 0 0.25rem rgba(200, 169, 91, 0.25);
+    }
+
+/* TABLES */
+.table {
+    color: #e8dcc0;
+}
+
+    .table thead {
+        color: #f5e6b3;
+    }
+
+table tr td {
+    border-color: #65511a;
+}
+
+/* Custom Abstand */
+
+.m-top {
+    margin-top: 10px;
+}

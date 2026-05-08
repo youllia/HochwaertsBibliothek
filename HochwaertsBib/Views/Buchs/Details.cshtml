@@ -1,0 +1,65 @@
+﻿@model HochwaertsBib.Models.Buch
+
+@{
+    ViewData["Title"] = "Details";
+}
+
+<h1>Buch Details</h1>
+
+<div class="card">
+    @* <h4>Buch</h4> *@
+    @* <hr /> *@
+    <dl class="row">
+        <dt class = "col-sm-4">
+            @Html.DisplayNameFor(model => model.Titel)
+        </dt>
+        <dd class = "col-sm-8">
+            @Html.DisplayFor(model => model.Titel)
+        </dd>
+        <dt class = "col-sm-4">
+            @Html.DisplayNameFor(model => model.Author)
+        </dt>
+        <dd class = "col-sm-8">
+            @Html.DisplayFor(model => model.Author)
+        </dd>
+        <dt class = "col-sm-4">
+            @Html.DisplayNameFor(model => model.Klappentext)
+        </dt>
+        <dd class = "col-sm-8">
+            @Html.DisplayFor(model => model.Klappentext)
+        </dd>
+        <dt class = "col-sm-4">
+            @Html.DisplayNameFor(model => model.Inhalt)
+        </dt>
+        <dd class = "col-sm-8">
+            @Html.DisplayFor(model => model.Inhalt)
+        </dd>
+        <dt class = "col-sm-4">
+            @Html.DisplayNameFor(model => model.ISBN)
+        </dt>
+        <dd class = "col-sm-8">
+            @Html.DisplayFor(model => model.ISBN)
+        </dd>
+        <dt class = "col-sm-4">
+            @Html.DisplayNameFor(model => model.Erscheinungsjahr)
+        </dt>
+        <dd class = "col-sm-8">
+            @Html.DisplayFor(model => model.Erscheinungsjahr)
+        </dd>
+        <dt class="col-sm-4">
+            <a class="btn btn-primary w-100 mt-5" asp-action="Edit" asp-route-id="@Model?.ID">Edit</a>
+        </dt>
+        <dd class="col-sm-8">
+           
+        </dd>
+    </dl>
+
+    
+</div>
+<div>
+    
+    @{
+    ViewData["BackAction"] = "Index";
+    }
+
+</div>

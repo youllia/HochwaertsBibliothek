@@ -1,0 +1,60 @@
+﻿@model IEnumerable<HochwaertsBib.Models.VerleihObjekt>
+
+@{
+    ViewData["Title"] = "Home";
+}
+<h1>Wilkommen zu Hochwärtsbibliothek</h1>
+<h2>Kaufbare Bücher</h2>
+
+<div class="mt-4">
+    Sortieroption: 
+    <a asp-action="AutorSort" class="btn btn-light">Autor</a>
+    <a asp-action="TitelSort" class="btn btn-light">Titel</a>
+    <a asp-action="ErscheinungsjahrSort" class="btn btn-light">Erscheinungsjahr</a>
+    <form asp-action="AutorPick" method="post">
+        <select name="autor" class="form-control mb-2 mt-2" asp-items="ViewBag.Autoren"></select>
+        <button type="submit" value="AutorPick" class="btn btn-primary" />Autor Suche</button>
+    </form>
+
+</div>
+<table class="table mt-4 mb-4">
+    <thead>
+        <tr>
+            <th>
+                @Html.DisplayNameFor(model => model.Buch)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Buch.Author)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Buch.Erscheinungsjahr)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Beschädigungsgrad)
+            </th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td>
+                    @Html.DisplayFor(modelItem => item.Buch.Titel)
+                </td>
+                <td>
+                    @Html.DisplayFor(modelItem => item.Buch.Author)
+                </td>
+                <td>
+                    @Html.DisplayFor(modelItem => item.Buch.Erscheinungsjahr)
+                </td>
+                <td>
+                    @Html.DisplayFor(modelItem => item.Beschädigungsgrad)
+                </td>
+                <td>
+                    <a asp-action="Verkaufen" asp-route-id="@item.ID" class="btn btn-light">Verkaufen</a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

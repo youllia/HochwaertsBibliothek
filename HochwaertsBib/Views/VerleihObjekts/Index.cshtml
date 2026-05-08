@@ -1,0 +1,53 @@
+﻿@model IEnumerable<HochwaertsBib.Models.VerleihObjekt>
+
+@{
+    ViewData["Title"] = "Index";
+}
+
+<h1>Index</h1>
+
+<p>
+    <a class="btn btn-primary mt-2 w-100" asp-action="Create">New Buch erstellen</a>
+</p>
+<table class="table">
+    <thead>
+        <tr>
+            <th>
+                @Html.DisplayNameFor(model => model.Buch)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Zustand)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Beschädigungsgrad)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Ausleihdatum)
+            </th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+@foreach (var item in Model) {
+        <tr>
+            <td>
+                @Html.DisplayFor(modelItem => item.Buch.ID)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.Zustand)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.Beschädigungsgrad)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.Ausleihdatum)
+            </td>
+            <td>
+                <a asp-action="Edit" asp-route-id="@item.ID">Aendern</a> |
+                <a asp-action="Details" asp-route-id="@item.ID">Details</a> |
+                <a asp-action="Delete" asp-route-id="@item.ID">Loeschen</a>
+            </td>
+        </tr>
+}
+    </tbody>
+</table>

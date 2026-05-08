@@ -1,0 +1,61 @@
+﻿@model HochwaertsBib.Models.Buch
+
+@{
+    ViewData["Title"] = "Create";
+}
+
+<h1>Buch erstellen</h1>
+
+<h4></h4>
+<hr />
+<div class="row">
+    <div class="col-md-4">
+        <form asp-action="Create">
+            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+            <div class="form-group">
+                <label asp-for="Titel" class="control-label"></label>
+                <input asp-for="Titel" class="form-control" />
+                <span asp-validation-for="Titel" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="Author" class="control-label"></label>
+                <input asp-for="Author" class="form-control" />
+                <span asp-validation-for="Author" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="Klappentext" class="control-label"></label>
+                <input asp-for="Klappentext" class="form-control" />
+                <span asp-validation-for="Klappentext" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="Inhalt" class="control-label"></label>
+                <input asp-for="Inhalt" class="form-control" />
+                <span asp-validation-for="Inhalt" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="ISBN" class="control-label"></label>
+                <input asp-for="ISBN" class="form-control" />
+                <span asp-validation-for="ISBN" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="Erscheinungsjahr" class="control-label"></label>
+                <input asp-for="Erscheinungsjahr" class="form-control" />
+                <span asp-validation-for="Erscheinungsjahr" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <button type="submit" value="Create" class="btn btn-primary mt-2 w-100" />Erstellen</button>
+            </div>
+        </form>
+    </div>
+    @{
+        ViewData["BackAction"] = "Index";
+    }
+</div>
+
+@* <div class="mt-3">
+    <a class="btn btn-secondary mt-5" asp-action="Index">Zurück zu Überschrift</a>
+</div> *@
+
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+}

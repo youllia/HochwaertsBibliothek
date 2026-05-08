@@ -1,0 +1,68 @@
+﻿@model HochwaertsBib.Models.VerleihObjekt
+
+@{
+    ViewData["Title"] = "Edit";
+}
+
+<h1>Buch überprüfen</h1>
+
+<h4> @Html.DisplayFor(model => model.Buch.Titel)</h4>
+@* <hr /> *@
+<div class="row card">
+    <div class="col-md-10">
+        <form asp-action="ÜberprüfungEdit">
+            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+            <input type="hidden" asp-for="ID" />
+            <input type="hidden" asp-for="BuchID" />
+            <input type="hidden" asp-for="Zustand" />
+            <input type="hidden" asp-for="Ausleihdatum" />
+
+            <dl class="row">
+                <dt class="col-sm-4">
+                    @Html.DisplayNameFor(model => model.Buch.Titel)
+                </dt>
+                <dd class="col-sm-8">
+                    @Html.DisplayFor(model => model.Buch.Titel)
+                </dd>
+                <dt class="col-sm-4">
+                    @Html.DisplayNameFor(model => model.Buch.Author)
+                </dt>
+                <dd class="col-sm-8">
+                    @Html.DisplayFor(model => model.Buch.Author)
+                </dd>
+                <dt class="col-sm-4">
+                    @Html.DisplayNameFor(model => model.Zustand)
+                </dt>
+                <dd class="col-sm-8">
+                    @Html.DisplayFor(model => model.Zustand)
+                </dd>
+                <dt class="col-sm-4">
+                    @Html.DisplayNameFor(model => model.Beschädigungsgrad)
+                </dt>
+                <dd class="col-sm-8">
+                    @Html.DisplayFor(model => model.Beschädigungsgrad)
+                </dd>
+            </dl>
+            
+            <div class="form-group col-sm-4">
+                <label asp-for="Beschädigungsgrad" class="control-label mb-2">Beschädigungsgrad aktualisieren</label>
+                <select asp-for="Beschädigungsgrad" class="form-control" asp-items="@new SelectList(Enum.GetValues(typeof(Beschädigungsgrad)))"></select>
+                <span asp-validation-for="Beschädigungsgrad" class="text-danger"></span>
+            </div>
+            <div class="form-group col-sm-4">
+                <button type="submit" value="Save" class="btn btn-primary mt-2 w-100" />Beschädigungsgrad speichern</button>
+            </div>
+        </form>
+    </div>
+
+@{
+    ViewData["BackAction"] = "Überprüfung";
+}
+</div>
+
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}
